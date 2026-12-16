@@ -1,4 +1,9 @@
-# MCP ESP Overlay
+# MiniWorldEsp｜MCP ESP Overlay
+
+[![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue.svg?style=flat-square)](https://github.com/infycat/MiniWorldEsp/releases/latest)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C.svg?style=flat-square)](CMakeLists.txt)
+[![Latest release](https://img.shields.io/github/v/release/infycat/MiniWorldEsp?style=flat-square)](https://github.com/infycat/MiniWorldEsp/releases)
+[![MIT Licensed](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE)
 
 [繁體中文](README.md) · [English](README_EN.md) · [詳細編譯與使用步驟 / Detailed build and usage guide](docs/GETTING_STARTED.md)
 
@@ -7,6 +12,29 @@
 一個以 C++20、Win32、Direct3D 11 和 Dear ImGui 建立的 Windows 即時資訊 Overlay 範例。程式把資料讀取、世界座標投影、繪圖和操作介面分成獨立模組，適合用來學習即時資料可視化、渲染管線與可替換資料來源的設計。
 
 > **資料來源說明：**一般啟動時由 C++ 程式直接以唯讀 `ReadProcessMemory` 讀取相容版本的 MiniWorld 遊戲進程；執行時不需要 Cheat Engine MCP。CE MCP 曾用於開發時確認遊戲資料與函數。`--data` 和 `--demo` 則用於離線資料或示範。
+
+> [!IMPORTANT]
+> **免責聲明（下載前請先閱讀）**
+> - 本項目是個人開發的非官方學習項目，與迷你世界（MiniWorld）及其開發、營運方沒有任何隸屬、背書或合作關係。
+> - 即時模式以唯讀方式讀取遊戲進程，不寫入記憶體、不注入程式碼；但在遊戲中顯示額外資訊仍可能違反遊戲服務條款或公平遊玩規則，**可能導致帳號被限制或封禁**。是否使用由你自行決定，後果由使用者自行承擔。
+> - 本項目以學習即時資料可視化、渲染管線與模組化設計為目的，建議只在學習、研究或你有權使用的環境中使用，並遵守相關法規與遊戲條款。
+> - 程式以「現況」提供，不附任何明示或默示的保證；遊戲更新後讀取佈局可能失效，需要重新驗證。
+
+## 系統需求
+
+| 項目 | 下載版 | 從原始碼編譯 |
+| --- | --- | --- |
+| 作業系統 | Windows 10/11 x64 | Windows 10/11 x64 |
+| 其他 | 相容版本的 MiniWorld 客戶端（即時模式）；免安裝，C++ 執行階段已靜態連結 | CMake 3.24+、Git、Visual Studio 2022 C++ 工具或 MinGW-w64 |
+| 網路 | 不需要 | 第一次 CMake 設定需要（取得 Dear ImGui 與 nlohmann/json） |
+
+## 快速開始
+
+1. 從 [Releases](https://github.com/infycat/MiniWorldEsp/releases/latest) 下載 `mcp_esp_overlay.exe`，並核對 `mcp_esp_overlay.exe.sha256` 校驗檔。
+2. 先啟動相容版本的 MiniWorld 遊戲，再開啟 `mcp_esp_overlay.exe`。
+3. 在啟動控制台按「開啟 ESP」開始繪製；運行時按「關閉 ESP」停止，同時只允許一個程式實例。
+4. `Insert` 顯示或收起控制面板；`End` 關閉 ESP。
+5. 沒有遊戲時可用離線模式驗證：`mcp_esp_overlay.exe --demo`（合成示範）或 `--data <快照.json>`。
 
 ## 下載 / Download
 
@@ -139,13 +167,13 @@ cmake --build build --config Release
 
 輸出同樣固定為 `dist\mcp_esp_overlay.exe`。
 
-啟動方式（請由專案根目錄執行）：
+啟動方式（請由專案根目錄執行；建置輸出在 `dist\`，不是根目錄）：
 
 ```powershell
-.\mcp_esp_overlay.exe                         # 即時唯讀模式
-.\mcp_esp_overlay.exe --live                  # 明確選擇即時模式
-.\mcp_esp_overlay.exe --demo                  # 合成示範
-.\mcp_esp_overlay.exe --data .\snapshot.json # 外部 JSON 快照
+.\dist\mcp_esp_overlay.exe                         # 即時唯讀模式
+.\dist\mcp_esp_overlay.exe --live                  # 明確選擇即時模式
+.\dist\mcp_esp_overlay.exe --demo                  # 合成示範
+.\dist\mcp_esp_overlay.exe --data .\snapshot.json # 外部 JSON 快照
 ```
 
 MinGW 與 MSVC Release 都靜態連結 C++ 執行階段。發佈版不需要另外安裝 MinGW 或 VC++ Redistributable；其餘依賴是 Windows 10/11 系統元件。即時模式需要相容的 MiniWorld 客戶端正在執行；不同遊戲版本或記憶體佈局仍需重新驗證。樣本 JSON 只在使用 `--demo` 或 `--data` 時需要。

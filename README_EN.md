@@ -1,4 +1,9 @@
-# MCP ESP Overlay
+# MiniWorldEsp | MCP ESP Overlay
+
+[![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue.svg?style=flat-square)](https://github.com/infycat/MiniWorldEsp/releases/latest)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C.svg?style=flat-square)](CMakeLists.txt)
+[![Latest release](https://img.shields.io/github/v/release/infycat/MiniWorldEsp?style=flat-square)](https://github.com/infycat/MiniWorldEsp/releases)
+[![MIT Licensed](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE)
 
 [繁體中文](README.md) · [English](README_EN.md) · [Detailed build and usage guide / 詳細步驟](docs/GETTING_STARTED.md)
 
@@ -7,6 +12,21 @@
 A Windows real-time visualization overlay sample built with C++20, Win32, Direct3D 11, DirectComposition, and Dear ImGui. Data acquisition, world-to-screen projection, rendering, and controls are split into replaceable modules for learning about real-time visualization and rendering pipelines.
 
 > **Data source:** In live mode, the C++ application reads a compatible MiniWorld process directly through read-only `ReadProcessMemory`. Cheat Engine MCP was used during development to inspect and verify data; it is not needed at runtime. `--data` and `--demo` load offline snapshots.
+
+> [!IMPORTANT]
+> **Disclaimer (read before downloading)**
+> - This is an unofficial personal learning project, not affiliated with, endorsed by, or associated with MiniWorld or its developers/operators.
+> - Live mode reads the game process read-only; it does not write memory or inject code. Even so, displaying extra in-game information may violate the game's terms of service or fair-play rules and **may lead to account restriction or bans**. Use is your own decision and at your own risk.
+> - The project exists to learn real-time visualization, rendering pipelines, and modular design. Use it only for learning, research, or environments you are authorized to use, and comply with applicable laws and game terms.
+> - Provided "as is" without warranties of any kind; game updates may break the reader layout and require revalidation.
+
+## Quick start
+
+1. Download `mcp_esp_overlay.exe` from [Releases](https://github.com/infycat/MiniWorldEsp/releases/latest) and verify it against `mcp_esp_overlay.exe.sha256`.
+2. Start a compatible MiniWorld client first, then open `mcp_esp_overlay.exe`.
+3. Select **Start ESP** in the launcher; **Close ESP** stops the overlay. Only one instance may run at a time.
+4. **Insert** shows/hides the control panel; **End** exits.
+5. Without the game, verify offline: `mcp_esp_overlay.exe --demo` (synthetic demo) or `--data <snapshot.json>`. When building from source, the executable is output to `dist\mcp_esp_overlay.exe`, not the repository root.
 
 ## Download
 
