@@ -1,4 +1,4 @@
-<h1><img src="assets/mcp-esp-icon.png" width="72" height="72" align="absmiddle" alt=""> MiniWorldEsp</h1>
+<h1><img src="assets/mcp-esp-icon.png" width="48" height="48" align="absmiddle" alt=""> MiniWorldEsp</h1>
 
 [![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue.svg?style=flat-square)](https://github.com/infycat/MiniWorldEsp/releases/latest)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C.svg?style=flat-square)](CMakeLists.txt)
@@ -6,8 +6,6 @@
 [![MIT Licensed](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE)
 
 [繁體中文](README.md) · [English](README_EN.md) · [Detailed build and usage guide / 詳細步驟](docs/GETTING_STARTED.md)
-
-![MCP ESP Overlay project icon](assets/mcp-esp-icon.png)
 
 A Windows real-time visualization overlay sample built with C++20, Win32, Direct3D 11, DirectComposition, and Dear ImGui. Data acquisition, world-to-screen projection, rendering, and controls are split into replaceable modules for learning about real-time visualization and rendering pipelines.
 
