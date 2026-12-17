@@ -1,4 +1,4 @@
-# MiniWorldEsp | MCP ESP Overlay
+<h1><img src="assets/mcp-esp-icon.png" width="72" height="72" align="absmiddle" alt=""> MiniWorldEsp</h1>
 
 [![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue.svg?style=flat-square)](https://github.com/infycat/MiniWorldEsp/releases/latest)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C.svg?style=flat-square)](CMakeLists.txt)
