@@ -1,4 +1,4 @@
-<h1><img src="assets/mcp-esp-icon.png" width="72" height="72" align="absmiddle" alt=""> MiniWorldEsp</h1>
+<h1><img src="assets/mcp-esp-icon.png" width="48" height="48" align="absmiddle" alt=""> MiniWorldEsp</h1>
 
 [![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue.svg?style=flat-square)](https://github.com/infycat/MiniWorldEsp/releases/latest)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C.svg?style=flat-square)](CMakeLists.txt)
@@ -6,8 +6,6 @@
 [![MIT Licensed](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE)
 
 [繁體中文](README.md) · [English](README_EN.md) · [詳細編譯與使用步驟 / Detailed build and usage guide](docs/GETTING_STARTED.md)
-
-![MCP ESP Overlay project icon](assets/mcp-esp-icon.png)
 
 一個以 C++20、Win32、Direct3D 11 和 Dear ImGui 建立的 Windows 即時資訊 Overlay 範例。程式把資料讀取、世界座標投影、繪圖和操作介面分成獨立模組，適合用來學習即時資料可視化、渲染管線與可替換資料來源的設計。
 
